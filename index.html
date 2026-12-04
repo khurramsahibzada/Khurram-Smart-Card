@@ -6,33 +6,32 @@
 <title>Khurram Smart Card</title>
 
 <style>
+* { box-sizing: border-box; }
+
 body {
     font-family: Arial, sans-serif;
     background: #eef2f7;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     margin: 0;
+    padding: 20px;
 }
 
 .card {
     background: white;
-    width: 320px;
+    width: 100%;
+    max-width: 360px;
     padding: 25px;
     border-radius: 18px;
     text-align: center;
     box-shadow: 0 5px 20px #0002;
 }
 
-h1 {
-    color: #14532d;
-    font-size: 24px;
-}
-
-h2 {
-    color: #2563eb;
-}
+h1 { color: #14532d; font-size: 24px; }
+h2 { color: #2563eb; }
 
 .info {
     background: #f1f5f9;
@@ -42,10 +41,7 @@ h2 {
     text-align: left;
 }
 
-.label {
-    color: #64748b;
-    font-size: 13px;
-}
+.label { color: #64748b; font-size: 13px; }
 
 .value {
     color: #172554;
@@ -53,10 +49,37 @@ h2 {
     font-weight: bold;
     margin-top: 5px;
 }
+
+.qr-section {
+    text-align: center;
+    margin-top: 25px;
+    padding: 20px;
+    background: white;
+    border-radius: 18px;
+    max-width: 360px;
+    width: 100%;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    margin: 20px auto;
+}
+
+button {
+    padding: 12px 20px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
 </style>
 </head>
 
 <body>
+
 <div class="card">
     <h1>KHURRAM SMART CARD</h1>
     <h2>Smart Card</h2>
@@ -75,6 +98,45 @@ h2 {
         <div class="label">Available Balance</div>
         <div class="value">Rs. 1,100</div>
     </div>
+
+    <div class="info">
+        <div class="label">Status</div>
+        <div class="value">Active</div>
+    </div>
 </div>
+
+<div class="qr-section">
+    <h2>Khurram Smart Card QR Code</h2>
+    <div id="qrcode"></div>
+    <p>Scan to view card information</p>
+    <button onclick="downloadQR()">Download QR Code</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+const qrContainer = document.getElementById("qrcode");
+
+new QRCode(qrContainer, {
+    text: "https://khurramsahibzada.github.io/Khurram-Smart-Card/",
+    width: 180,
+    height: 180
+});
+
+function downloadQR() {
+    const canvas = document.querySelector("#qrcode canvas");
+
+    if (!canvas) {
+        alert("QR Code is not ready. Please wait.");
+        return;
+    }
+
+    const link = document.createElement("a");
+    link.href = canvas.toDataURL("image/png");
+    link.download = "Khurram-Smart-Card-QR.png";
+    link.click();
+}
+</script>
+
 </body>
 </html>
